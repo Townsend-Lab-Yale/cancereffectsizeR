@@ -133,9 +133,10 @@ default_epistasis_pvalue_calc = function(fit) {
   chisquared = as.numeric(-2 * (bbmle::logLik(v1_fit) + bbmle::logLik(v2_fit) - bbmle::logLik(fit)))
   p_epistasis = pchisq(chisquared, df = 2, lower.tail = F)
   
-  # Collect v1, v2 rates in the same sample order
-  v1_rates = c(v1_rates_samples_with, v1_rates_samples_without)
-  v2_rates = c(v2_rates_samples_with, v2_rates_samples_without)
+  # Collect v1, v2 rates in the same sample order (just_1, both, just_2, neither), so that
+  # element k of v1_rates and element k of v2_rates come from the same sample.
+  v1_rates = c(with_just_1[[1]], with_both[[1]], with_just_2[[1]], with_neither[[1]])
+  v2_rates = c(with_just_1[[2]], with_both[[2]], with_just_2[[2]], with_neither[[2]])
   
   # Variables named for parallelism with pairwise_epistasis_lik().
   params = bbmle::coef(fit)
